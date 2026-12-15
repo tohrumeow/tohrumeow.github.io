@@ -20,5 +20,4 @@ const home = html
   .replace('href="/osu-wave/favicon.png"', 'href="/favicon.png"')
   .replace('href="/osu-wave/apple-touch-icon.png"', 'href="/apple-touch-icon.png"')
   .replace(/<link rel="icon" type="image\/svg\+xml"[^>]+>\r?\n/, '')
-  .replace(/(\/releases\/latest">)v[\d.]+<\/a>/, '$1Latest release</a>')
 fs.writeFileSync(path.join(dest, 'index.html'), home)
