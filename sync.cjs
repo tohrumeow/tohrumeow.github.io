@@ -11,7 +11,7 @@ if (!html.includes('rel="canonical" href="https://tohrumeow.github.io/osu-wave/"
 }
 
 fs.mkdirSync(dest, {recursive:true})
-for (const name of ['favicon.png', 'apple-touch-icon.png']) {
+for (const name of ['favicon.png', 'apple-touch-icon.png', 'sitemap.xml']) {
   fs.copyFileSync(path.join(source, name), path.join(dest, name))
 }
 fs.copyFileSync(path.join(repo, 'dist/osu-wave.ico'), path.join(dest, 'favicon.ico'))

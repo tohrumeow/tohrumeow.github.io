@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tohrumeow.github.io/osu-wave/sitemap.xml
+Sitemap: https://tohrumeow.github.io/sitemap.xml
