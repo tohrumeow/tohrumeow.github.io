@@ -1,4 +1,3 @@
-// Use the English project page as the homepage, preserving the verified canonical URLs.
 const fs = require('node:fs')
 const path = require('node:path')
 const repo = path.resolve(process.argv[2] || '../osu-wave')
@@ -15,13 +14,6 @@ for (const name of ['favicon.png', 'apple-touch-icon.png', 'sitemap.xml']) {
   fs.copyFileSync(path.join(source, name), path.join(dest, name))
 }
 fs.copyFileSync(path.join(repo, 'dist/osu-wave.ico'), path.join(dest, 'favicon.ico'))
-const home = html
-  .replace(/(href|src)="\.\//g, '$1="' + prefix)
-  .replace('href="/osu-wave/favicon.png"', 'href="/favicon.png"')
-  .replace('href="/osu-wave/apple-touch-icon.png"', 'href="/apple-touch-icon.png"')
-  .replace(/<link rel="icon" type="image\/svg\+xml"[^>]+>\r?\n/, '')
-fs.writeFileSync(path.join(dest, 'index.html'), home)
-
 // Project Pages do not follow a GitHub repository rename. Preserve old bookmarks.
 const legacy=path.join(dest,'ozu-wave')
 for (const locale of ['', 'ru/', 'ja/']) {
@@ -30,7 +22,7 @@ for (const locale of ['', 'ru/', 'ja/']) {
     const target='https://tohrumeow.github.io'+prefix+route
     const folder=path.join(legacy,route)
     fs.mkdirSync(folder,{recursive:true})
-    fs.writeFileSync(path.join(folder,'index.html'),`<!doctype html>
+    const redirect = `<!doctype html>
 <html lang="${locale.slice(0,2)||'en'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>osu!wave</title><link rel="canonical" href="${target}">
@@ -38,7 +30,9 @@ for (const locale of ['', 'ru/', 'ja/']) {
 <link rel="icon" href="/favicon.png">
 <style>body{background:#151418;color:white;font:600 24px system-ui;display:grid;place-items:center;min-height:90vh}a{color:#ff81ab}</style>
 </head><body><a href="${target}">osu!wave →</a>
-<script>location.replace('${target}'+location.search+location.hash)</script></body></html>\n`)
+<script>location.replace('${target}'+location.search+location.hash)</script></body></html>\n`
+    fs.writeFileSync(path.join(folder,'index.html'), redirect)
+    if (!route) fs.writeFileSync(path.join(dest, 'index.html'), redirect)
   }
 }
 for(const name of fs.readdirSync(source).filter(n=>/^google[0-9a-f]+\.html$/.test(n))){
